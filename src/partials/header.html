@@ -1,4 +1,4 @@
-<header class="header">
+<header class="header" id="header">
   <div class="container header__inner">
 
     <a href="#main" class="header__logo" aria-label="LA PERLE — на главную">
@@ -14,16 +14,18 @@
 
     <nav class="header__nav" data-menu>
       <ul class="header__list">
-        <li><a href="#main" class="header__link" data-menu-item>О нас</a></li>
+        <li><a href="#abount" class="header__link" data-menu-item>О нас</a></li>
         <li><a href="#desserts" class="header__link" data-menu-item>Десерты</a></li>
         <li><a href="#gallery" class="header__link" data-menu-item>Галерея</a></li>
         <li><a href="#contacts" class="header__link" data-menu-item>Контакты</a></li>
       </ul>
     </nav>
 
-    <a href="#" class="header__heart-link" aria-label="Избранное">
+    <a href="#" class="header__heart-link" aria-label="Избранное" data-favorites-open>
       <img src="../img/heart.svg" alt="" class="header__heart">
     </a>
+
+    <div class="favorites-dropdown" data-favorites-dropdown></div>
 
   </div>
 </header>

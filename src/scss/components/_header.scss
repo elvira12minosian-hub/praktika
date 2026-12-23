@@ -13,10 +13,10 @@
     flex: 1 1 0;
 
     img {
-      width: 100px;
+      width: 135px;
       height: auto;
       display: block;
-      margin-left: 35px;
+      margin-left: 60px;
       margin-top: 15px;
     }
   }
@@ -37,7 +37,7 @@
 
   &__link {
     color: $dark-color;
-    font-size: 0.95rem;
+    font-size: 23px;
     transition: color 0.2s ease;
 
     &:hover {
@@ -52,8 +52,8 @@
   }
 
   &__heart {
-    width: 26px;
-    height: 30px;
+    width: 35px;
+    height: 42px;
     display: block;
   }
 
@@ -106,5 +106,45 @@
     &__burger.header__burger--active .header__burger__line {
       transform: scale(0);
     }
+  }
+}
+
+.favorites-dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 20px;
+  width: 650px;
+  max-height: auto;
+  overflow-y: auto;
+  background: $light-color;
+  border-radius: 15px;
+  padding: 15px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  z-index: 50;
+
+  &.open {
+    display: block;
+  }
+}
+
+
+.fav-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+
+  img {
+    width: 300px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+  }
+
+  p {
+    margin: 0;
+    font-size: 15px;  
+    color: $dark-color;
   }
 }

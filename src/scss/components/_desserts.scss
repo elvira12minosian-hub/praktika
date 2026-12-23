@@ -60,6 +60,7 @@
   width: 280px;
   flex-shrink: 0;
   text-align: center;
+  position: relative;
 }
 
 .card__img {
@@ -83,20 +84,41 @@
   font-size: 15px;
   color: $dark-color;
 }
+
+.card__favorite {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.8);   // круг остаётся белым
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card__favorite-icon {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+.card__favorite.active .card__favorite-icon {
+  filter: brightness(0) saturate(100%) invert(27%) sepia(91%) saturate(3000%) hue-rotate(345deg) brightness(95%) contrast(95%);
+}
+
 @media (max-width: 992px) {
   .grid {
-    width: 600px;   // 2 карточки в ряд
+    width: 600px;
   }
 }
 
 @media (max-width: 768px) {
-  .slider {
-    flex-direction: column;
-    gap: 20px;
-  }
-
   .arrow {
-    display: none;   // на мобилке стрелки можно скрыть
+    display: none;
   }
 
   .grid {
