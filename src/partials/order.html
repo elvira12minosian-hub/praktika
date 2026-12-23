@@ -1,0 +1,35 @@
+<section class="order" id="contacts">
+  <div class="container">
+
+    <div class="order__inner">
+      <div class="order__info">
+        <h2 class="order__title">Заказать десерт</h2>
+        <p class="order__text">
+          Оставьте заявку, и мы свяжемся с вами, чтобы уточнить детали заказа.
+        </p>
+      </div>
+
+      <form class="order__form" action="../resources/mail.php" method="post">
+        <div class="order__row">
+          <label class="order__label">
+            Имя
+            <input type="text" name="name" placeholder="Как к вам обращаться" class="order__input" required>
+          </label>
+
+          <label class="order__label">
+            Email
+            <input type="email" name="email" placeholder="Ваш email" class="order__input" required>
+          </label>
+        </div>
+
+        <label class="order__label">
+          Пожелания к заказу (необязательно)
+          <textarea name="comment" placeholder="Десерт, количество и желаемая дата" class="order__textarea"></textarea>
+        </label>
+
+        <button type="submit" class="order__button">Отправить заявку</button>
+      </form>
+    </div>
+
+  </div>
+</section>

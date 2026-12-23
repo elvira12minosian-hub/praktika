@@ -1,0 +1,124 @@
+.footer {
+  background-color: $primary-color;
+  padding: 2rem 0 0;
+  color: $dark-color;
+  margin-top: 0px;
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba($dark-color, 0.25);
+    padding-right: 40px;
+  }
+
+  &__logo,
+  &__col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 110px;
+  }
+
+  &__logo-img {
+    width: 140px;
+    height: auto;
+    display: block;
+  }
+
+  &__col {
+    font-size: 0.85rem;
+    line-height: 1.7;
+  }
+
+    &__col--contacts {
+    padding-left: 20px; 
+    align-items: center;                 
+    border-left: 1px solid rgba($dark-color, 0.25);
+}
+  &__col--social {
+    border-left: 1px solid rgba($dark-color, 0.25);
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 0.25rem;
+    width: 200px; 
+    justify-content: flex-start;
+  }
+
+  &__icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    display: block;
+  }
+
+  &__title {
+    margin: 0 0 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+
+  &__socials {
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  &__social {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: $dark-color;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.2s ease;
+    
+    img {
+    width: 14px;
+    height: 14px;
+    display: block;
+    filter: brightness(0) invert(1);
+    }
+
+    &:hover {
+      opacity: 0.7;
+    }
+  }
+
+  &__up {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 22px;
+    background-color: $dark-color;
+    color: $light-color;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    text-decoration: none;
+    white-space: nowrap;
+    flex: 0 0 auto;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: $primary-hover;
+    }
+  }
+
+  &__bottom {
+    padding: 1rem 0;
+    background-color: darken($primary-color, 2%);
+  }
+
+  &__copy {
+    margin: 0;
+    font-size: 0.75rem;
+    color: $dark-color;
+  }
+}
