@@ -3,19 +3,16 @@
 *::after {
   box-sizing: border-box;
 }
-  :root {
-  --container-width: 1200px;
-  --container-offset: 15px;
-  --font-family: 'Montserrat', sans-serif;
-}
+
 .page {
   height: 100%;
-  font-family: var(--font-family, sans-serif);
+  font-family: var(--font-family, $font-main);
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
 }
 
 .page__body {
+  background-color: #F8F5E9;
   margin: 0;
   min-width: 360px;
   min-height: 100%;
@@ -101,8 +98,4 @@ a {
 
 .page--ios .dis-scroll {
   position: relative;
-}
-
-body {
-  background: $bg-color;
 }

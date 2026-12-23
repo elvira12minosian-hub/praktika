@@ -1,42 +1,46 @@
 import { disableScroll } from '../functions/disable-scroll.js';
 import { enableScroll } from '../functions/enable-scroll.js';
 
-(function(){
-  const burger = document?.querySelector('[data-burger]');
-  const menu = document?.querySelector('[data-menu]');
-  const menuItems = document?.querySelectorAll('[data-menu-item]');
-  const overlay = document?.querySelector('[data-menu-overlay]');
+export function burger() {
+  const btn = document.querySelector('[data-burger]');
+  const menu = document.querySelector('[data-menu]');
+  const menuItems = document.querySelectorAll('[data-menu-item]');
+  const overlay = document.querySelector('[data-menu-overlay]');
 
-  burger?.addEventListener('click', (e) => {
-    burger?.classList.toggle('burger--active');
-    menu?.classList.toggle('menu--active');
+  if (!btn || !menu) return;
 
-    if (menu?.classList.contains('menu--active')) {
-      burger?.setAttribute('aria-expanded', 'true');
-      burger?.setAttribute('aria-label', 'Закрыть меню');
+  btn.addEventListener('click', () => {
+    btn.classList.toggle('header__burger--active');
+    menu.classList.toggle('header__nav--active');
+
+    if (menu.classList.contains('header__nav--active')) {
+      btn.setAttribute('aria-expanded', 'true');
+      btn.setAttribute('aria-label', 'Закрыть меню');
       disableScroll();
     } else {
-      burger?.setAttribute('aria-expanded', 'false');
-      burger?.setAttribute('aria-label', 'Открыть меню');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.setAttribute('aria-label', 'Открыть меню');
       enableScroll();
     }
   });
 
-  overlay?.addEventListener('click', () => {
-    burger?.setAttribute('aria-expanded', 'false');
-    burger?.setAttribute('aria-label', 'Открыть меню');
-    burger.classList.remove('burger--active');
-    menu.classList.remove('menu--active');
-    enableScroll();
-  });
+  if (overlay) {
+    overlay.addEventListener('click', () => {
+      btn.setAttribute('aria-expanded', 'false');
+      btn.setAttribute('aria-label', 'Открыть меню');
+      btn.classList.remove('header__burger--active');
+      menu.classList.remove('header__nav--active');
+      enableScroll();
+    });
+  }
 
-  menuItems?.forEach(el => {
+  menuItems.forEach((el) => {
     el.addEventListener('click', () => {
-      burger?.setAttribute('aria-expanded', 'false');
-      burger?.setAttribute('aria-label', 'Открыть меню');
-      burger.classList.remove('burger--active');
-      menu.classList.remove('menu--active');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.setAttribute('aria-label', 'Открыть меню');
+      btn.classList.remove('header__burger--active');
+      menu.classList.remove('header__nav--active');
       enableScroll();
     });
   });
-})();
+}

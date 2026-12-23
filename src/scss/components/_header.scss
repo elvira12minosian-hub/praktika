@@ -1,9 +1,11 @@
 .header {
-  padding: 0.5  0;
-    
-  .header__inner {
+  padding: 0.5rem 0;
+  position: relative;
+
+  &__inner {
     display: flex;
     align-items: center;
+    gap: 15px;
   }
 
   &__logo {
@@ -14,13 +16,12 @@
       width: 100px;
       height: auto;
       display: block;
-      margin-left: 35px; 
+      margin-left: 35px;
       margin-top: 15px;
     }
   }
 
   &__nav {
-    // меню по центру
     margin-left: auto;
     margin-right: auto;
   }
@@ -29,6 +30,9 @@
     display: flex;
     align-items: center;
     gap: 110px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
   }
 
   &__link {
@@ -45,8 +49,6 @@
     flex: 1 1 0;
     display: flex;
     justify-content: flex-end;
-    margin-right: 40px; 
-
   }
 
   &__heart {
@@ -55,10 +57,19 @@
     display: block;
   }
 
-  // Бургер скрыт на десктопе
   &__burger {
+    @include burger;
     display: none;
+
+    @include small-tablet {
+      display: flex;
+    }
   }
+}
+
+.header__inner {
+  padding-right: 15px;
+  padding-left: 15px;
 }
 
 @media (max-width: 992px) {
@@ -69,52 +80,31 @@
   }
 }
 
-
-.header__burger {
-  @include burger;
-  display: none;
-
-  @include small-tablet {
-    display: flex;
-  }
-}
-.header__inner {
-  padding-right: 15px;
-  padding-left: 15px;
-}
-
-.header__burger.header__burger--active {
-  &::before {
-    top: 50%;
-    transform: rotate(45deg);
-  }
-
-  &::after {
-    top: 50%;
-    transform: rotate(-45deg);
-  }
-
-  .burger__line {
-    transform: scale(0);
-  }
-}
 @media (max-width: 768px) {
   .header {
-    &__inner {
+    &__nav {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
       width: 100%;
-      padding: 0 15px;
+      background-color: $light-color;
+      padding: 25px 20px;
+      z-index: 10;
+
+      &.header__nav--active {
+        display: block;
+      }
     }
 
-    &__logo {
-      margin-right: auto;   // логотип слева, остальное справа
+    &__list {
+      flex-direction: column;
+      gap: 20px;
+      align-items: center;
     }
 
-    &__burger {
-      margin-right: 15px;
-    }
-
-    &__heart-link {
-      margin-right: 0;
+    &__burger.header__burger--active .header__burger__line {
+      transform: scale(0);
     }
   }
 }
